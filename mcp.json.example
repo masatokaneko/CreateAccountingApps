@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "accounting-mcp": {
+      "command": "node",
+      "args": [
+        "/path/to/freee-MCP-Scalar/mcp-server.js"
+      ],
+      "cwd": "/path/to/freee-MCP-Scalar",
+      "env": {
+        "NODE_ENV": "production",
+        "PATH": "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "QB_ENVIRONMENT": "Production",
+        "QB_API_BASE_URL": "https://quickbooks.api.intuit.com",
+        "QB_COMPANY_ID": "your_company_id_here",
+        "QB_REALM_ID": "your_realm_id_here",
+        "FREEE_COMPANY_ID": "your_company_id_here"
+      }
+    }
+  }
+}
+

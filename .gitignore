@@ -1,9 +1,17 @@
 # Environment files
 .env
+.env.local
+.env.*.local
+.env.bak
+.env.backup
 
 # Local credentials and secrets
 .tokens.enc
 .key
+
+# MCP configuration files (may contain sensitive data)
+mcp.json
+.mcp.json
 
 # Node dependencies
 node_modules/
@@ -11,11 +19,28 @@ node_modules/
 # Logs and cache databases
 logs/
 data/*.db
+*.log
 
 # Local analytics outputs (never commit actual data)
 private_reports/
 Analytics/
 reports/
 
+# Generated output files (may contain sensitive data)
+balance_sheet_*.json
+profit_loss_*.json
+trial_balance_*.json
+*.xlsx
+*.csv
+!**/examples/**/*.csv
+!**/examples/**/*.xlsx
+
 # macOS system files
 .DS_Store
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

@@ -1,5 +1,5 @@
 import express from 'express';
-import freeeRouter from './freee.js';
+import freeeRouter from './freeeRoutes.js';
 import quickbooksRouter from './quickbooks.js';
 
 const router = express.Router();

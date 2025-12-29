@@ -50,7 +50,7 @@ accounting-mcp/
 │   ├── utils/          # ロガー・レート制御などの共通ユーティリティ
 │   └── app.js
 │
-├── tests/              # 単体テスト
+├── test/               # 単体テスト
 ├── scripts/            # CLIスクリプト
 └── swagger-ui/         # ローカルAPIドキュメント
 ```
