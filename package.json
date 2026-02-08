@@ -1,31 +1,22 @@
 {
-  "name": "accounting-mcp",
+  "name": "ai-accounting-ecosystem",
   "version": "0.1.0",
-  "description": "会計freeeを中心としたMCPサーバー",
-  "type": "module",
-  "main": "server.js",
+  "private": true,
+  "description": "AIファースト会計エコシステム — 自己ホスト可能なOSS会計プラットフォーム",
+  "workspaces": [
+    "packages/core",
+    "packages/web"
+  ],
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js",
-    "mcp": "node mcp-server.js",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "dev:core": "npm run dev -w packages/core",
+    "dev:web": "npm run dev -w packages/web",
+    "build": "npm run build -w packages/core && npm run build -w packages/web",
+    "test": "npm run test -w packages/core && npm run test -w packages/web",
+    "lint": "npm run lint -w packages/core && npm run lint -w packages/web",
+    "typecheck": "npm run typecheck -w packages/core && npm run typecheck -w packages/web"
   },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^0.5.0",
-    "dotenv": "^16.4.5",
-    "express": "^4.18.2",
-    "node-fetch": "^3.3.2",
-    "sqlite": "^5.1.1",
-    "sqlite3": "^5.1.6",
-    "xlsx": "^0.18.5"
+  "engines": {
+    "node": ">=20.0.0"
   },
-  "devDependencies": {
-    "@jest/globals": "^30.1.2",
-    "jest": "^30.1.3",
-    "nodemon": "^3.0.3",
-    "open": "^10.2.0",
-    "supertest": "^7.1.4"
-  }
+  "license": "MIT"
 }

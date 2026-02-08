@@ -8,6 +8,7 @@
 # Local credentials and secrets
 .tokens.enc
 .key
+keys/
 
 # MCP configuration files (may contain sensitive data)
 mcp.json
@@ -15,6 +16,9 @@ mcp.json
 
 # Node dependencies
 node_modules/
+
+# Build output
+dist/
 
 # Logs and cache databases
 logs/
@@ -41,6 +45,16 @@ trial_balance_*.json
 # IDE files
 .vscode/
 .idea/
+.cursor/
 *.swp
 *.swo
 *~
+
+# Test coverage
+coverage/
+
+# Drizzle
+drizzle/meta/
+
+# Vite
+packages/web/dist/
