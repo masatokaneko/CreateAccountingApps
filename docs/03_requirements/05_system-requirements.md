@@ -7,9 +7,9 @@
 **最終更新**: 2026-02-07
 **ステータス**: ドラフト
 **関連ドキュメント**:
-- [00_system_concept.md](./00_system_concept.md) — システム全体コンセプト
-- [01_business_requirements.md](./01_business_requirements.md) — 業務要件定義書
-- [03_functional_requirements.md](./03_functional_requirements.md) — 機能要件定義書
+- [システムコンセプト](../02_explanation/01_system-concept.md) — システム全体コンセプト
+- [業務要件定義書](./01_business-requirements.md) — 業務要件定義書
+- [機能要件定義書](./04_functional-requirements.md) — 機能要件定義書
 
 ---
 
@@ -138,7 +138,7 @@
 **RBAC実装**:
 - Honoミドルウェアとして実装（`middleware/rbac.ts`）
 - エンドポイント別の権限チェック
-- 03_functional_requirements.md FR-USR-04のパーミッションマトリクスに準拠
+- 04_functional-requirements.md FR-USR-04のパーミッションマトリクスに準拠
 
 **環境変数追加**:
 
@@ -266,7 +266,7 @@ volumes:
 **Phase 1 MVPでの事前準備**:
 - Docker Compose設計時に銀行連携モジュール用のサービス定義枠を確保
 - 環境変数で銀行APIキー設定を予約
-- データベースに銀行連携用の事前テーブルを配置（05_database_design参照）
+- データベースに銀行連携用の事前テーブルを配置（02_database-design.md参照）
 - カーネルAPIのWebhookエンドポイントをPhase 1で実装済みにする
 
 **追加環境変数（Phase 2用予約）**:

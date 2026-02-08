@@ -1,6 +1,8 @@
 # データベース詳細設計書
 
-> コンセプト（00）で定義したスキーマを、MVPの実装に必要な詳細レベルまで具体化する。
+> **このドキュメントがDBスキーマ（テーブル・ビュー・トリガー）の信頼できる唯一の情報源（SSOT）です。**
+> 他のドキュメントからDBスキーマを参照する場合は、本ドキュメントへのリンクを使用してください。
+
 > インデックス設計・制約・トリガー・マイグレーション戦略を含む。
 > **MVPスコープ（Phase 1）と将来スコープ（Phase 2以降）を明確に分離する。**
 
@@ -8,9 +10,9 @@
 **最終更新**: 2026-02-07
 **ステータス**: ドラフト
 **関連ドキュメント**:
-- [00_system_concept.md](./00_system_concept.md) — システム全体コンセプト（スキーマ原案）
-- [03_functional_requirements.md](./03_functional_requirements.md) — 機能要件定義書（API仕様）
-- [04_system_requirements.md](./04_system_requirements.md) — システム要件定義書
+- [システムコンセプト](../02_explanation/01_system-concept.md) — システム全体コンセプト
+- [機能要件定義書](../03_requirements/04_functional-requirements.md) — 機能要件定義書（API仕様）
+- [システム要件定義書](../03_requirements/05_system-requirements.md) — システム要件定義書
 
 ---
 
@@ -211,7 +213,7 @@ CREATE INDEX idx_accounts_active ON accounts(account_code, account_name) WHERE i
 CHECK (status IN ('draft', 'confirmed', 'reversed', 'deleted'))
 ```
 
-> `deleted` は `draft` からのみ遷移可能（論理削除）。02_business_flows_and_usecases.md の状態遷移図と一致。
+> `deleted` は `draft` からのみ遷移可能（論理削除）。業務フロー（02_business-flows.md）の状態遷移図と一致。
 
 **インデックス**:
 | インデックス名 | カラム | 種別 | 理由 |
@@ -1111,28 +1113,6 @@ ANALYZE journal_lines;
 
 ---
 
-## 10. コンセプトとの差分・追加事項
-
-コンセプト（00_system_concept.md v0.3.0）のスキーマからの差分。
-
-| 項目 | コンセプト | 本設計書での変更 | 理由 |
-|------|-----------|----------------|------|
-| `api_keys` テーブル | 未定義 | 新規追加 | MVP認証機能に必要 |
-| `documents.file_hash` | 未定義 | 追加 | 重複検知（BF-03 E4） |
-| `documents.file_size` | 未定義 | 追加 | アップロード制限チェック |
-| `users.password_hash` | 未定義 | 追加 | 将来のUI認証に備え |
-| `audit_logs.action` | 未定義の値 | `login`/`logout` 追加 | G-4（ログイン履歴）対応 |
-| `v_account_balances` | 未定義 | 新規追加 | レポート生成の効率化 |
-| journal_lines CHECK | 部分的 | amount <> 0 チェック | 符号付き金額のゼロ値を防止 |
-| journal_lines.currency | FK なし | FK(currencies) 追加 | 通貨コードの参照整合性 |
-| journals.status | 3値 | `deleted` 追加（4値） | 02の状態遷移図と整合 |
-| tax_classes | 基本のみ | `tax_type`/`calc_method`/`rounding` 追加 | 日本の消費税制度要件 |
-| 確定時トリガー | 未定義 | 追加 | 貸借一致のDB層セーフティネット |
-| 無効科目トリガー | 未定義 | 追加（INSERT + UPDATE対応） | 無効科目使用のDB層防止 |
-| idx_journals_confirmed_date | 未定義 | 追加 | レポート生成高速化 |
-
----
-
 ## 変更履歴
 
 | バージョン | 日付 | 変更内容 |
@@ -1141,3 +1121,4 @@ ANALYZE journal_lines;
 | 0.2.0 | 2026-02-07 | Codex CLIレビュー反映: (1) journals.statusにdeleted追加、(2) idx_accounts_active修正、(3) journal_lines.currencyにFK追加、(4) tax_classesにtax_type/calc_method/rounding追加、(5) レポート用パーシャルインデックス追加、(6) 無効科目トリガーをUPDATE対応に拡張 |
 | 0.3.0 | 2026-02-08 | 競合分析に基づく追加: v_trial_balance(3.4)、plugins(2.13)、user_roles/refresh_tokens(2.14)、bank_accounts/bank_transactions(7.5)、試算表インデックス(9.2.1)、マイグレーション018-024 |
 | 0.4.0 | 2026-02-08 | 符号付き金額モデルへの移行: journal_linesのdebit/creditをamount(正=借方,負=貸方)に統一、line_no追加、accountsにnormal_balance追加、全ビュー・トリガーをSUM(amount)=0方式に更新 |
+| 0.5.0 | 2026-02-08 | ドキュメント構造改革: SSOT宣言追加、§10「コンセプトとの差分」削除（00_system_concept.md廃止に伴い不要）、04_reference/02_database-design.md へ移動 |

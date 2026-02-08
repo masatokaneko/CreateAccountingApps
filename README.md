@@ -156,17 +156,17 @@ packages/
 
 ---
 
-## Design Documents
+## Documentation
 
-| # | Document | Version | Content |
-|---|----------|---------|---------|
-| 00 | [system_concept.md](docs/00_system_concept.md) | v0.6.0 | System concept, 4-layer architecture, 15 components |
-| 01 | [business_requirements.md](docs/01_business_requirements.md) | v0.2.1 | Business requirements (31 items) |
-| 02 | [business_flows_and_usecases.md](docs/02_business_flows_and_usecases.md) | v0.3.1 | Business flows (17 flows, 39 use cases) |
-| 03 | [functional_requirements.md](docs/03_functional_requirements.md) | v0.4.0 | Functional requirements (API specs, validation) |
-| 04 | [system_requirements.md](docs/04_system_requirements.md) | v0.3.0 | System requirements (non-functional, infra) |
-| 05 | [database_design.md](docs/05_database_design.md) | v0.4.0 | DB design (15 tables + 4 views + triggers) |
-| 06 | [competitive_analysis.md](docs/06_competitive_analysis.md) | v0.1.0 | Competitive analysis |
+See **[docs/README.md](docs/README.md)** for the full documentation index.
+
+| Category | Key Documents |
+|----------|--------------|
+| Getting Started | [Quick Start](docs/01_getting-started/01_quick-start.md), [Configuration](docs/01_getting-started/02_configuration.md), [First Journal](docs/01_getting-started/03_first-journal.md) |
+| Explanation | [System Concept](docs/02_explanation/01_system-concept.md), [Architecture](docs/02_explanation/02_architecture.md), [AI Design](docs/02_explanation/03_ai-design.md) |
+| Requirements | [Business Requirements](docs/03_requirements/01_business-requirements.md), [Functional Requirements (API SSOT)](docs/03_requirements/04_functional-requirements.md) |
+| Reference | [API Reference](docs/04_reference/01_api-reference.md), [DB Design (SSOT)](docs/04_reference/02_database-design.md), [Plugin SDK](docs/04_reference/03_plugin-sdk.md) |
+| Development | [Development Guide](docs/05_development/01_development-guide.md), [Testing Guide](docs/05_development/03_testing-guide.md) |
 
 ---
 

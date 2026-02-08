@@ -1,5 +1,7 @@
 # 機能要件定義書
 
+> **このドキュメントがAPI仕様の信頼できる唯一の情報源（SSOT）です。**
+
 > 業務フロー・ユースケース（02）を実現するために必要な機能を、API仕様・バッチ処理仕様・統合仕様として定義する。
 > **MVPスコープ（Phase 1）と将来スコープ（Phase 2以降）を明確に分離する。**
 
@@ -7,9 +9,9 @@
 **最終更新**: 2026-02-08
 **ステータス**: ドラフト
 **関連ドキュメント**:
-- [00_system_concept.md](./00_system_concept.md) — システム全体コンセプト
-- [01_business_requirements.md](./01_business_requirements.md) — 業務要件定義書
-- [02_business_flows_and_usecases.md](./02_business_flows_and_usecases.md) — 業務フロー・ユースケース
+- [システムコンセプト](../02_explanation/01_system-concept.md) — システム全体コンセプト
+- [業務要件定義書](./01_business-requirements.md) — 業務要件定義書
+- [業務フロー](./02_business-flows.md) / [ユースケース](./03_use-cases.md) — 業務フロー・ユースケース
 
 ---
 
@@ -451,7 +453,7 @@ DELETE /api/v1/journals/:id
 **処理**: ステータスを `deleted` に変更する（論理削除）。物理削除は行わない。
 **監査**: `audit_logs` に `action='delete'` を記録。
 
-> 02_business_flows_and_usecases.md の仕訳状態遷移図に従い、`deleted` は `draft` からのみ遷移可能。
+> 業務フロー（02_business-flows.md）の仕訳状態遷移図に従い、`deleted` は `draft` からのみ遷移可能。
 
 ---
 
@@ -1202,7 +1204,7 @@ GET /api/v1/fiscal-periods
 
 以下は MVP では実装しないが、API 設計上の一貫性のために定義する。
 
-### [P1.5] 銀行連携API（優先度A）← 競合分析追加
+### [P2] 銀行連携API（優先度A）← 競合分析追加
 
 > **競合分析**: freee/MF/弥生が全て対応。Phase 2まで待つと「古いツール」のレッテルリスク。
 
@@ -1283,40 +1285,7 @@ GET /api/v1/fiscal-periods
 
 ## 15. バリデーションルール集約
 
-### 15.1 仕訳バリデーション [MVP]
-
-| ID | ルール | 適用タイミング |
-|----|--------|--------------|
-| V-JRN-01 | `journal_date` は必須かつ有効な日付 | 作成・更新 |
-| V-JRN-02 | `lines` は最低2行 | 作成・更新 |
-| V-JRN-03 | 各行の `account_code` が存在し有効 | 作成・更新 |
-| V-JRN-04 | 各行の amount <> 0（ゼロ不可） | 作成・更新 |
-| V-JRN-05 | SUM(amount) = 0（合計ゼロ） | 作成・更新 |
-| V-JRN-06 | 対象 fiscal_period がオープン | 作成・更新・確定 |
-| V-JRN-07 | tax_code が存在（指定時） | 作成・更新 |
-| V-JRN-08 | currency が有効な通貨コード | 作成・更新 |
-| V-JRN-09 | 金額が NUMERIC(18,2) 範囲内 | 作成・更新 |
-| V-JRN-10 | draft のみ更新・削除可能 | 更新・削除 |
-| V-JRN-11 | confirmed のみ逆仕訳可能 | 逆仕訳 |
-| V-JRN-12 | 締め済み期間の仕訳は更新・削除・確定・取消すべて不可 | 全操作 |
-| V-JRN-13 | deleted/reversed の仕訳はすべての変更操作が不可 | 全操作 |
-
-### 15.2 科目バリデーション [MVP]
-
-| ID | ルール | 適用タイミング |
-|----|--------|--------------|
-| V-ACCT-01 | `account_code` はユニーク | 作成 |
-| V-ACCT-02 | `account_type` は5種のいずれか | 作成・更新 |
-| V-ACCT-03 | 仕訳使用済み科目は `account_type` 変更不可 | 更新 |
-| V-ACCT-04 | 仕訳使用済み科目は削除不可（無効化のみ） | 削除 |
-
-### 15.3 レポートバリデーション ← 競合分析追加
-
-| ルールID | 対象 | ルール |
-|----------|------|--------|
-| V-RPT-01 | 試算表クエリ | `date_to` と `fiscal_period` はいずれか一方のみ指定可能（排他） |
-| V-RPT-02 | 試算表クエリ | `date_to` は過去日または当日のみ（未来日不可） |
-| V-RPT-03 | 試算表レスポンス | `totals.debit_total` = `totals.credit_total` でなければ内部エラー（データ不整合） |
+詳細は [バリデーションルール](../04_reference/04_validation-rules.md) を参照。
 
 ---
 
@@ -1385,5 +1354,5 @@ APIバージョン、利用可能な機能フラグ、設定値（機密情報�
 |-----------|------|----------|
 | 0.1.0 | 2026-02-07 | 初版作成。MVP API仕様（勘定科目/仕訳/税区分/通貨/証憑/レポート/ユーザー/AI/タグ/期間）、バッチ処理仕様、バリデーションルール、フェーズ対応表 |
 | 0.2.0 | 2026-02-07 | Codex CLIレビュー反映: (1) 仕訳statusにdeleted追加（論理削除化）、(2) AI用APIをv_ai_safe_transactionsに変更、(3) 科目APIのPATCH/POST分離、(4) 税区分にtax_type/calc_method/rounding追加、(5) tax_class_code→tax_codeに統一、(6) 期間締めバリデーション強化(V-JRN-12,13)、(7) 税額計算方針の明記 |
-| 0.3.0 | 2026-02-08 | 競合分析に基づく追加: 試算表API(FR-RPT-01)、プラグイン管理API(FR-PLG-01~05)、LLM最適化API(FR-AI-03.1)、RBAC(FR-USR-04)、銀行連携API[P1.5]、レポートバリデーション(V-RPT-01~03) |
+| 0.3.0 | 2026-02-08 | 競合分析に基づく追加: 試算表API(FR-RPT-01)、プラグイン管理API(FR-PLG-01~05)、LLM最適化API(FR-AI-03.1)、RBAC(FR-USR-04)、銀行連携API[P2]、レポートバリデーション(V-RPT-01~03) |
 | 0.4.0 | 2026-02-08 | 符号付き金額モデルへの移行: debit/creditをamount(正=借方,負=貸方)に変更、APIリクエスト/レスポンス例更新、V-JRN-04をamount<>0に変更、V-JRN-05をSUM(amount)=0に変更、LLM最適化ビューのdr/crをamtに統一 |
