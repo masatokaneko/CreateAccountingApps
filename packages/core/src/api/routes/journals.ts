@@ -6,6 +6,9 @@ import { getRequestId, getValidatedBody, ok } from '../helpers.js';
 import { journalService } from '../../services/journal.service.js';
 import { createJournalSchema, updateJournalSchema } from '../../validators/journal.schema.js';
 import { paginationSchema } from '../../validators/common.schema.js';
+import { importOptionsSchema, exportOptionsSchema } from '../../validators/journal-import.schema.js';
+import { journalImportService } from '../../services/journal-import.service.js';
+import { journalExportService } from '../../services/journal-export.service.js';
 import { ApiError } from '../errors.js';
 import type { AppEnv } from '../types.js';
 
@@ -104,6 +107,35 @@ journalRoutes.post('/journals/bulk-confirm', requireRole('admin', 'editor'), val
   const body = getValidatedBody<z.infer<typeof bulkConfirmSchema>>(c);
   const result = await journalService.bulkConfirmJournals(body.journal_ids);
   return ok(c, result, 200);
+});
+
+// Import journals from CSV
+journalRoutes.post('/journals/import', requireRole('admin', 'editor'), async (c) => {
+  const body = await c.req.text();
+  const query = c.req.query();
+  const optionsParsed = importOptionsSchema.safeParse(query);
+  if (!optionsParsed.success) {
+    throw new ApiError('VALIDATION_ERROR', 'Invalid options', optionsParsed.error.flatten());
+  }
+  const user = c.get('user');
+  const result = await journalImportService.importJournals(body, optionsParsed.data, user?.username ?? user?.email ?? undefined);
+  return ok(c, result, 200);
+});
+
+// Export journals as CSV
+journalRoutes.get('/journals/export', async (c) => {
+  const query = c.req.query();
+  const optionsParsed = exportOptionsSchema.safeParse(query);
+  if (!optionsParsed.success) {
+    throw new ApiError('VALIDATION_ERROR', 'Invalid options', optionsParsed.error.flatten());
+  }
+  const csv = await journalExportService.exportJournals(optionsParsed.data);
+  return new Response(csv, {
+    headers: {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': `attachment; filename="journals-export.csv"`,
+    },
+  });
 });
 
 journalRoutes.post('/journals/:id/reverse', requireRole('admin', 'editor'), async (c) => {

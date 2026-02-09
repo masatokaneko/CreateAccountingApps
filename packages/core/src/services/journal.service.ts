@@ -3,6 +3,7 @@ import { getClosedPeriods } from '../config/env.js';
 import { journalRepo } from '../repositories/journal.repo.js';
 import { accountRepo } from '../repositories/account.repo.js';
 import { masterRepo } from '../repositories/master.repo.js';
+import { fiscalPeriodRepo } from '../repositories/fiscal-period.repo.js';
 import { parseAmountToCents, negateAmount } from '../validators/common.schema.js';
 import type { CreateJournalInput, UpdateJournalInput } from '../validators/journal.schema.js';
 
@@ -13,11 +14,17 @@ function deriveFiscalPeriod(journalDate?: string | null): string | null {
   return journalDate.slice(0, 7);
 }
 
-function ensurePeriodOpen(fiscalPeriod?: string | null, journalDate?: string | null) {
+async function ensurePeriodOpen(fiscalPeriod?: string | null, journalDate?: string | null) {
   const period = fiscalPeriod ?? deriveFiscalPeriod(journalDate);
   if (!period) return;
+  // Check env var for backward compatibility
   const closed = getClosedPeriods();
   if (closed.includes(period)) {
+    throw new ApiError('PERIOD_CLOSED', 'Fiscal period is closed');
+  }
+  // Also check DB
+  const fp = await fiscalPeriodRepo.findByPeriod(period);
+  if (fp && fp.isClosed) {
     throw new ApiError('PERIOD_CLOSED', 'Fiscal period is closed');
   }
 }
@@ -67,7 +74,7 @@ function validateAmounts(lines: CreateJournalInput['lines']) {
 
 export const journalService = {
   async createJournal(input: CreateJournalInput, createdBy?: string) {
-    ensurePeriodOpen(input.fiscal_period ?? null, input.journal_date);
+    await ensurePeriodOpen(input.fiscal_period ?? null, input.journal_date);
     validateAmounts(input.lines);
 
     const accountMap = await resolveAccounts(input.lines.map((line) => line.account_code));
@@ -114,7 +121,7 @@ export const journalService = {
     }
 
     const fiscalPeriod = input.fiscal_period ?? existing.fiscalPeriod ?? deriveFiscalPeriod(input.journal_date) ?? null;
-    ensurePeriodOpen(fiscalPeriod, input.journal_date);
+    await ensurePeriodOpen(fiscalPeriod, input.journal_date);
     validateAmounts(input.lines);
 
     const accountMap = await resolveAccounts(input.lines.map((line) => line.account_code));
@@ -158,7 +165,7 @@ export const journalService = {
       if (existing.status === 'reversed') throw new ApiError('ALREADY_REVERSED', 'Already reversed');
       throw new ApiError('CONFLICT', 'Journal cannot be confirmed');
     }
-    ensurePeriodOpen(existing.fiscalPeriod ?? null, existing.journalDate);
+    await ensurePeriodOpen(existing.fiscalPeriod ?? null, existing.journalDate);
     const updated = await journalRepo.updateStatus(id, 'confirmed');
     if (!updated) throw new ApiError('NOT_FOUND', 'Journal not found');
     return updated;
@@ -191,7 +198,7 @@ export const journalService = {
       if (existing.status === 'reversed') throw new ApiError('ALREADY_REVERSED', 'Already reversed');
       throw new ApiError('CONFLICT', 'Journal cannot be reversed');
     }
-    ensurePeriodOpen(existing.fiscalPeriod ?? null, existing.journalDate);
+    await ensurePeriodOpen(existing.fiscalPeriod ?? null, existing.journalDate);
 
     const reversedLines = existing.lines.map((line, index) => ({
       journalId: '',
@@ -235,7 +242,7 @@ export const journalService = {
       if (existing.status === 'reversed') throw new ApiError('ALREADY_REVERSED', 'Already reversed');
       throw new ApiError('CONFLICT', 'Journal cannot be deleted');
     }
-    ensurePeriodOpen(existing.fiscalPeriod ?? null, existing.journalDate);
+    await ensurePeriodOpen(existing.fiscalPeriod ?? null, existing.journalDate);
     const updated = await journalRepo.delete(id);
     if (!updated) throw new ApiError('NOT_FOUND', 'Journal not found');
     return updated;

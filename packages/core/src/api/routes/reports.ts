@@ -9,6 +9,10 @@ import {
   balanceSheetQuerySchema,
   generalLedgerQuerySchema,
 } from '../../validators/report.schema.js';
+import { taxSummaryQuerySchema } from '../../validators/tax-report.schema.js';
+import { cashFlowQuerySchema } from '../../validators/cashflow-report.schema.js';
+import { taxReportService } from '../../services/tax-report.service.js';
+import { cashflowReportService } from '../../services/cashflow-report.service.js';
 import type { AppEnv } from '../types.js';
 
 export const reportRoutes = new Hono<AppEnv>();
@@ -38,6 +42,20 @@ reportRoutes.get('/reports/general-ledger', async (c) => {
   const parsed = generalLedgerQuerySchema.safeParse(c.req.query());
   if (!parsed.success) throw new ApiError('VALIDATION_ERROR', 'Invalid query', parsed.error.flatten());
   const result = await reportService.getGeneralLedger(parsed.data);
+  return ok(c, result, 200);
+});
+
+reportRoutes.get('/reports/tax-summary', async (c) => {
+  const parsed = taxSummaryQuerySchema.safeParse(c.req.query());
+  if (!parsed.success) throw new ApiError('VALIDATION_ERROR', 'Invalid query', parsed.error.flatten());
+  const result = await taxReportService.getTaxSummary(parsed.data);
+  return ok(c, result, 200);
+});
+
+reportRoutes.get('/reports/cash-flow', async (c) => {
+  const parsed = cashFlowQuerySchema.safeParse(c.req.query());
+  if (!parsed.success) throw new ApiError('VALIDATION_ERROR', 'Invalid query', parsed.error.flatten());
+  const result = await cashflowReportService.getCashFlow(parsed.data);
   return ok(c, result, 200);
 });
 
