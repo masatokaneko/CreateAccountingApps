@@ -14,6 +14,11 @@ import { GeneralLedgerPage } from '../pages/reports/GeneralLedger';
 import { TaxClassesPage } from '../pages/settings/TaxClasses';
 import { CurrenciesPage } from '../pages/settings/Currencies';
 import { UsersPage } from '../pages/settings/Users';
+import { QuoteListPage } from '../pages/quotes/QuoteList';
+import { SalesOrderListPage } from '../pages/sales-orders/SalesOrderList';
+import { InvoiceListPage } from '../pages/invoices/InvoiceList';
+import { PurchaseOrderListPage } from '../pages/purchase-orders/PurchaseOrderList';
+import { ExpenseClaimListPage } from '../pages/expense-claims/ExpenseClaimList';
 import { Center, Loader } from '@mantine/core';
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -45,6 +50,11 @@ export function Router() {
         <Route path="/reports/profit-loss" element={<ProfitLossPage />} />
         <Route path="/reports/balance-sheet" element={<BalanceSheetPage />} />
         <Route path="/reports/general-ledger" element={<GeneralLedgerPage />} />
+        <Route path="/quotes" element={<QuoteListPage />} />
+        <Route path="/sales-orders" element={<SalesOrderListPage />} />
+        <Route path="/invoices" element={<InvoiceListPage />} />
+        <Route path="/purchase-orders" element={<PurchaseOrderListPage />} />
+        <Route path="/expense-claims" element={<ExpenseClaimListPage />} />
         <Route path="/settings/tax-classes" element={<TaxClassesPage />} />
         <Route path="/settings/currencies" element={<CurrenciesPage />} />
         <Route path="/settings/users" element={<UsersPage />} />

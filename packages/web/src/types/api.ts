@@ -136,3 +136,104 @@ export type AuthResponse = {
   access_token: string;
   refresh_token: string;
 };
+
+// Phase 2 types
+export type Quote = {
+  quoteId: string;
+  quoteNumber: string;
+  customerName: string;
+  quoteDate: string;
+  validUntil: string | null;
+  status: string;
+  subtotal: string;
+  taxAmount: string;
+  total: string;
+  notes: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type SalesOrder = {
+  salesOrderId: string;
+  orderNumber: string;
+  customerName: string;
+  orderDate: string;
+  deliveryDate: string | null;
+  status: string;
+  subtotal: string;
+  taxAmount: string;
+  total: string;
+  quoteId: string | null;
+  notes: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type Invoice = {
+  invoiceId: string;
+  invoiceNumber: string;
+  customerName: string;
+  invoiceDate: string;
+  dueDate: string;
+  status: string;
+  subtotal: string;
+  taxAmount: string;
+  total: string;
+  paidAmount: string;
+  salesOrderId: string | null;
+  journalId: string | null;
+  notes: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type PurchaseOrder = {
+  poId: string;
+  poNumber: string;
+  supplierName: string;
+  orderDate: string;
+  expectedDate: string | null;
+  status: string;
+  subtotal: string;
+  taxAmount: string;
+  total: string;
+  journalId: string | null;
+  notes: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type ExpenseClaim = {
+  claimId: string;
+  claimNumber: string;
+  claimantName: string;
+  claimDate: string;
+  status: string;
+  totalAmount: string;
+  journalId: string | null;
+  notes: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type DashboardSummary = {
+  date: string;
+  cash_balance: string;
+  accounts_receivable: string;
+  accounts_payable: string;
+  monthly_revenue: string;
+  monthly_expense: string;
+  monthly_profit: string;
+};
+
+export type MonthlyTrend = {
+  period: string;
+  revenue: string;
+  expense: string;
+  profit: string;
+};
