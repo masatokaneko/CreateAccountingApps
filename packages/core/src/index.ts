@@ -28,6 +28,8 @@ import { fiscalPeriodRoutes } from './api/routes/fiscal-periods.js';
 import { masterRoutes } from './api/routes/master.js';
 import { healthRoutes } from './api/routes/health.js';
 import { systemRoutes } from './api/routes/system.js';
+import { loadModules } from './module-support/loader.js';
+import config from './accounting.config.js';
 
 const env = getEnv();
 
@@ -64,6 +66,9 @@ app.route('/', entityTagRoutes);
 app.route('/', fiscalPeriodRoutes);
 app.route('/master', masterRoutes);
 app.route('/', systemRoutes);
+
+// Load plugin modules dynamically
+await loadModules(app, config.modules);
 
 app.notFound((c) => c.json({ ok: false, error: { code: 'NOT_FOUND', message: 'Not Found', request_id: c.get('requestId') ?? crypto.randomUUID() } }, 404));
 
