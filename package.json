@@ -4,16 +4,19 @@
   "private": true,
   "description": "AIファースト会計エコシステム — 自己ホスト可能なOSS会計プラットフォーム",
   "workspaces": [
+    "packages/sdk",
     "packages/core",
-    "packages/web"
+    "packages/web",
+    "packages/modules/*"
   ],
   "scripts": {
     "dev:core": "npm run dev -w packages/core",
     "dev:web": "npm run dev -w packages/web",
-    "build": "npm run build -w packages/core && npm run build -w packages/web",
-    "test": "npm run test -w packages/core && npm run test -w packages/web",
+    "build": "npm run build -w packages/sdk && npm run build -w packages/core && npm run build -w packages/web",
+    "test": "npm run test -w packages/core && npm run test -w packages/web && npm run test --workspaces --if-present",
+    "test:modules": "npm run test -w packages/modules/quotes -w packages/modules/sales-orders -w packages/modules/invoices -w packages/modules/purchase-orders -w packages/modules/expense-claims -w packages/modules/dashboard",
     "lint": "npm run lint -w packages/core && npm run lint -w packages/web",
-    "typecheck": "npm run typecheck -w packages/core && npm run typecheck -w packages/web"
+    "typecheck": "npm run typecheck -w packages/sdk && npm run typecheck -w packages/core && npm run typecheck -w packages/web && npm run typecheck -w packages/modules/quotes -w packages/modules/sales-orders -w packages/modules/invoices -w packages/modules/purchase-orders -w packages/modules/expense-claims -w packages/modules/dashboard"
   },
   "engines": {
     "node": ">=20.0.0"
