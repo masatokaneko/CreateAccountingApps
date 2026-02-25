@@ -6,5 +6,7 @@ export default {
     'purchase-orders',
     'expense-claims',
     'dashboard',
+    'banking',
+    'document-pipeline',
   ],
 };
